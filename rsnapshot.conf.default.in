@@ -64,7 +64,7 @@ snapshot_root	/.snapshots/
 
 # Uncomment this to specify the path to rsnapshot-diff.
 #
-#cmd_rsnapshot_diff	/usr/local/bin/rsnapshot-diff
+#cmd_rsnapshot_diff	@prefix@/bin/rsnapshot-diff
 
 # Specify the path to a script (and any optional arguments) to run right
 # before rsnapshot syncs files
@@ -136,6 +136,11 @@ lockfile	/var/run/rsnapshot.pid
 #
 #rsync_short_args	-a
 #rsync_long_args	--delete --numeric-ids --relative --delete-excluded
+#
+# Note: there is an exception to every rule:
+#   There is a <tab> after `rsync_long_args` and before `--delete`.
+#   And a <space> after all of the other paramters.  Similar to:
+#   rsync_long_args<tab>--delete<space>--numeric-ids<space>--relative
 
 # ssh has no args passed by default, but you can specify some here.
 #
@@ -191,12 +196,19 @@ lockfile	/var/run/rsnapshot.pid
 #
 #use_lazy_deletes	0
 
-# Number of rsync re-tries. If you experience any network problems or
+# Number of rsync tries. If you experience any network problems or
 # network card issues that tend to cause ssh to fail with errors like
-# "Corrupted MAC on input", for example, set this to a non-zero value
-# to have the rsync operation re-tried.
+# "Corrupted MAC on input", for example, set this to a value > 1
+# to have the rsync operation re-tried. The default is 1.
 #
-#rsync_numtries 0
+#rsync_numtries	1
+
+# Wait between tries in seconds.
+# Specify the duration in seconds to wait between retries of the rsync operation.
+# The number of retries should be defined in rsync_numtries.
+# The default wait time is 0 seconds.
+#
+#rsync_wait_between_tries	0
 
 # LVM parameters. Used to backup with creating lvm snapshot before backup
 # and removing it after. This should ensure consistency of data in some special

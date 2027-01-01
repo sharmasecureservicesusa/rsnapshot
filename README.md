@@ -1,4 +1,6 @@
-# RSNAPSHOT [![Build Status](https://api.travis-ci.org/rsnapshot/rsnapshot.png?branch=master)](https://travis-ci.org/rsnapshot/rsnapshot)
+# RSNAPSHOT
+[![Tests](https://github.com/rsnapshot/rsnapshot/actions/workflows/test.yml/badge.svg?branch=master)](https://github.com/rsnapshot/rsnapshot/actions/workflows/test.yml)
+[![Publish](https://github.com/rsnapshot/rsnapshot/actions/workflows/publish.yml/badge.svg?branch=master)](https://github.com/rsnapshot/rsnapshot/actions/workflows/publish.yml)
 
 rsnapshot comes with ABSOLUTELY NO WARRANTY.  This is free software,
 and you are welcome to redistribute it under certain conditions.
@@ -10,7 +12,7 @@ The code makes extensive use of hard links whenever possible, to greatly reduce
 the disk space required.
 
 It is written entirely in perl with no module dependencies, and has been
-tested with versions 5.004 through 5.24.3. It should work on any reasonably
+tested with versions 5.12.0 upwards. It should work on any reasonably
 modern UNIX compatible OS. It has been tested successfully on the following
 operating systems:
 
@@ -99,7 +101,7 @@ snapshots that are saved depends on the "interval" settings in
 
 For example:
 
-    interval	alpha		6
+    retain	alpha		6
 
 This means that every time `rsnapshot alpha` is run, it will make a
 new snapshot, rotate the old ones, and retain the most recent six
@@ -130,8 +132,14 @@ intervals just rotate snapshots around.  Unless you have enabled
 pseudo-interval does the actual rsync, and all real intervals
 just rotate snapshots.
 
+Also remember that a higher interval will rotate the oldest snapshot of
+the interval one step lower as its newest snapshot. For instance if you set
+`daily` and `weekly` snapshots and set `daily` to keep 30 snapshots, the 
+newest snapshot for `weekly` will be the oldest (30 day old) `daily`
+snapshot after a rotation.
+
 For the full documentation, type `man rsnapshot` once it is installed. The
-[HOWTO](docs/HOWTOs/rsnapshot-HOWTO.en.html) also has a detailed overview of
+[HOWTO](docs/HOWTOs/rsnapshot-HOWTO.en.md) also has a detailed overview of
 how to install and configure rsnapshot, and things like how to set it up so
 users can restore their own files.
 
